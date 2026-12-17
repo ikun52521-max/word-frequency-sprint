@@ -13,7 +13,7 @@
 // The best ten are then picked by scanning only the occupied slots, with
 // tie candidates compared byte-wise before any string is materialised.
 
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+const { readdirSync, readFileSync, writeFileSync, mkdirSync } = require('node:fs');
 
 const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
