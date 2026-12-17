@@ -15,12 +15,14 @@
 
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const files = readdirSync('/input');
+const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const files = readdirSync(inDir);
 let name = files[0];
 for (let k = 0; k < files.length; k++) {
   if (files[k].endsWith('.in')) { name = files[k]; break; }
 }
-const buf = readFileSync('/input/' + name);
+const buf = readFileSync(inDir + '/' + name);
 const text = buf.toString('latin1');
 const n = buf.length;
 
@@ -137,10 +139,10 @@ for (let j = 0; j < distinct; j++) {
 let out = '';
 for (let j = 0; j < top.length; j++) out += top[j][0] + ' ' + top[j][1] + '\n';
 
-const outPath = '/output/' + name.replace(/\.in$/, '') + '.out';
+const outPath = outDir + '/' + name.replace(/\.in$/, '') + '.out';
 try {
   writeFileSync(outPath, out);
 } catch {
-  mkdirSync('/output', { recursive: true });
+  mkdirSync(outDir, { recursive: true });
   writeFileSync(outPath, out);
 }
